@@ -1,0 +1,33 @@
+---
+// Maskot Aki Ompong. Pupil (.pupil) digerakkan mengikuti kursor oleh skrip di index.astro.
+const n = 26;
+const badan = Array.from({ length: n * 2 }, (_, i) => {
+  const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2;
+  const k = i % 2 ? 1 : 1.17;
+  return `${(150 + Math.cos(a) * 82 * k).toFixed(1)},${(150 + Math.sin(a) * 92 * k).toFixed(1)}`;
+}).join(' ');
+const duri = [[92, 118], [84, 160], [104, 212], [208, 118], [216, 160], [196, 212], [150, 234], [126, 84], [174, 84]];
+---
+
+<svg class="aki" viewBox="0 0 300 330" aria-hidden="true" stroke="#1f1a0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none">
+    <path d="M126 244v52M174 244v52" />
+    <path d="M72 172c-26 4-38 20-40 38" />
+    <path class="lambai" d="M228 168c24-6 36-26 36-50" />
+  </g>
+  <circle cx="31" cy="218" r="13" fill="#fff" />
+  <circle class="lambai" cx="265" cy="108" r="13" fill="#fff" />
+  <path d="M132 304H98c0-14 14-18 34-14zM168 304h34c0-14-14-18-34-14z" fill="#8f3236" />
+  <path d="M143 52c-2-16 0-28 8-40l17 6c-7 11-9 21-8 34z" fill="#8a5a2b" />
+  <polygon points={badan} fill="#8fb23c" />
+  <g fill="#6d8f2b" stroke-width="4">{duri.map(([x, y]) => <path d={`M${x - 8} ${y + 6}l8-15 8 15z`} />)}</g>
+  <circle cx="119" cy="136" r="23" fill="#fff" /><circle cx="181" cy="136" r="23" fill="#fff" />
+  <circle class="pupil" cx="119" cy="136" r="9" fill="#1f1a0b" stroke="none" />
+  <circle class="pupil" cx="181" cy="136" r="9" fill="#1f1a0b" stroke="none" />
+  <path d="M94 106c8-14 28-18 42-8M206 106c-8-14-28-18-42-8" fill="none" stroke-width="17" />
+  <path d="M94 106c8-14 28-18 42-8M206 106c-8-14-28-18-42-8" fill="none" stroke="#fff" stroke-width="7" />
+  <path d="M110 174c24 8 56 8 80 0 2 30-16 46-40 46s-42-16-40-46z" fill="#6b1d24" />
+  <path d="M118 205c14-14 50-14 64 0-8 10-19 15-32 15s-24-5-32-15z" fill="#f59a8c" stroke="none" />
+  <path d="M160 179l15-2v14c0 5-14 6-14 1z" fill="#fff" stroke-width="4" />
+  <path d="M110 174c24 8 56 8 80 0 2 30-16 46-40 46s-42-16-40-46z" fill="none" />
+</svg>
