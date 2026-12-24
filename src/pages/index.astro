@@ -5,8 +5,37 @@ import fotoDurian from '../assets/durian-hero.png';
 import Aki from '../components/Aki.astro';
 import { usaha, varian, langkah, area, tanyaJawab, linkWa } from '../data/usaha';
 
-const judul = `${usaha.nama} | Jual durian Cikarang sampai Bekasi`;
-const deskripsi = `Pesan durian ${varian.map((v) => v.nama).join(', ')} lewat WhatsApp. Diantar dari Cikarang sampai Bekasi.`;
+const judul = 'Toko Durian Cikarang, Bisa Antar | Durian Aki Ompong';
+const deskripsi = `Beli durian di Cikarang: ${varian.map((v) => v.nama).join(', ')}. Tanya stok dan harga hari ini lewat WhatsApp, diantar sampai Bekasi.`;
+const url = new URL('/', Astro.site).href;
+const gambar = new URL('/og.jpg', Astro.site).href;
+// Data terstruktur agar Google mengenali toko, lokasi, dan area antarnya.
+const dataToko = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${url}#situs`, url, name: 'Durian Aki Ompong', alternateName: usaha.nama, inLanguage: 'id-ID', publisher: { '@id': `${url}#toko` } },
+    {
+      '@type': 'GroceryStore',
+      '@id': `${url}#toko`,
+      name: usaha.nama,
+      alternateName: 'Durian Aki Ompong',
+      description: deskripsi,
+      url,
+      image: gambar,
+      ...(usaha.whatsapp && { telephone: `+${usaha.whatsapp}` }),
+      address: {
+        '@type': 'PostalAddress',
+        ...(usaha.alamat && { streetAddress: usaha.alamat }),
+        addressLocality: 'Cikarang',
+        addressRegion: 'Jawa Barat',
+        addressCountry: 'ID',
+      },
+      areaServed: area.map((name) => ({ '@type': 'Place', name })),
+      makesOffer: varian.map((v) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: `Durian ${v.nama}`, description: v.rasa } })),
+      ...(usaha.profil.length > 0 && { sameAs: usaha.profil }),
+    },
+  ],
+};
 const waUmum = linkWa(`Halo ${usaha.nama}, saya mau tanya stok dan harga durian hari ini.`);
 const labelStok = { ada: 'Stok ada', habis: 'Habis', '': 'Tanya stok' };
 const stiker = [
@@ -21,17 +50,27 @@ const stiker = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{judul}</title>
     <meta name="description" content={deskripsi} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:site_name" content="Durian Aki Ompong" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={gambar} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Durian Aki Ompong, toko durian di Cikarang" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:title" content={judul} />
     <meta property="og:description" content={deskripsi} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta name="theme-color" content="#f0b100" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(dataToko).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <header class="hero titik" id="atas">
-      <h1 aria-label={usaha.nama}>
-        <span class="merek">Toko Durian</span>
+      <h1 aria-label={`${usaha.nama} Cikarang`}>
+        <span class="merek">Toko Durian Cikarang</span>
         <span class="raksasa"><span class="aki-kata">Aki</span> Ompong</span>
       </h1>
       <nav class="oval" aria-label="Menu utama">
@@ -42,7 +81,7 @@ const stiker = [
       <div class="foto">
         <div class="tumpuk">
           <Aki />
-          <Image src={fotoDurian} alt="Tumpukan durian, satu di antaranya terbelah dengan daging kuning" loading="eager" fetchpriority="high" quality={86} />
+          <Image src={fotoDurian} alt="Tumpukan durian di Toko Durian Aki Ompong Cikarang, satu terbelah dengan daging kuning" loading="eager" fetchpriority="high" quality={72} />
         </div>
       </div>
       <p class:list={['papan', { tutup: !usaha.buka }]}>
@@ -65,7 +104,7 @@ const stiker = [
         </svg>
         <div class="kepala">
           <h2>Durian pilihan Aki</h2>
-          <p>Pilih variannya, Aki kabari stok dan harga hari ini.</p>
+          <p>Jual durian di Cikarang, dari Musangking sampai Montong. Pilih variannya, Aki kabari stok dan harga hari ini.</p>
         </div>
         <div class="kebun">
           <div class="piring"><span class="catatan">ini Aki</span><Aki /></div>
@@ -330,10 +369,10 @@ const stiker = [
   @media (max-width: 700px) {
     .hero { --t: calc(41vw + 74px); }
     h1 { font-size: 19.2vw; }
-    .merek { top: 18px; padding: 8px 16px 5px; border-radius: 14px; font-size: 25px; }
+    .merek { top: 18px; padding: 8px 16px 5px; border-radius: 14px; font-size: min(25px, 5.6vw); }
     .raksasa { top: 74px; line-height: .8; }
     .aki-kata { display: block; }
-    .papan { left: auto; right: 5vw; top: 14px; bottom: auto; width: 27vw; font-size: 6.2vw; }
+    .papan { left: auto; right: 5vw; top: 58px; bottom: auto; width: 17vw; font-size: 4vw; }
     .oval { position: absolute; z-index: 3; inset: calc(36vw + 80px) 4vw auto; display: flex; justify-content: space-between; }
     .oval a, .oval a:nth-child(n) { position: static; width: 29vw; height: 13vw; font-size: 4.8vw; }
     .kebun li a { grid-template-columns: 52px 1fr auto; }

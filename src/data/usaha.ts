@@ -11,6 +11,8 @@ export const usaha = {
   jamBuka: '',
   // Contoh: 'Jl. ..., Cikarang Selatan'. Kosongkan bila tidak ingin ditampilkan.
   alamat: '',
+  // Tautan profil resmi (Google Maps, Instagram, TikTok, Facebook). Membantu Google mengenali usaha ini.
+  profil: [] as string[],
 };
 
 // stok: 'ada', 'habis', atau '' (tampil "Tanya stok").
@@ -33,6 +35,8 @@ export const langkah = [
 export const area = ['Cikarang', 'Cibitung', 'Tambun', 'Bekasi Timur', 'Bekasi Barat'];
 
 export const tanyaJawab = [
+  { t: 'Beli durian di Cikarang, bisa diantar?', j: 'Bisa. Toko Durian Aki Ompong ada di Cikarang dan mengantar ke Cikarang, Cibitung, Tambun, sampai Bekasi. Pesan lewat WhatsApp, durian kami antar ke alamat Anda.' },
+  { t: 'Durian apa saja yang dijual?', j: 'Ada durian Bawor, Musangking, Black Thorn, dan Montong. Stok berubah mengikuti musim, jadi tanyakan dulu yang tersedia hari ini.' },
   { t: 'Bagaimana cara tahu harganya?', j: 'Harga durian berubah mengikuti musim dan ukuran buah. Kirim pesan WhatsApp, lalu kami balas dengan harga dan stok hari itu.' },
   { t: 'Berapa ongkos kirimnya?', j: 'Ongkos kirim tergantung jarak ke alamat Anda. Kami sebutkan totalnya sebelum Anda setuju memesan.' },
   { t: 'Alamat saya di luar daftar area, bisa?', j: 'Tulis alamat Anda di pesan. Kami cek dulu apakah bisa diantar.' },
