@@ -4,9 +4,9 @@ export const usaha = {
   nama: 'Toko Durian Aki Ompong',
   // Papan di pojok kanan atas: true = "Buka!", false = "Tutup".
   buka: true,
-  // Nomor WhatsApp format internasional tanpa "+" atau spasi, contoh: 62812xxxxxxx.
+  // Nomor WhatsApp diisi di file .env (WHATSAPP_NUMBER), contoh: 62812xxxxxxx.
   // Selama kosong, tombol tetap membuka WhatsApp tetapi pembeli harus memilih kontak sendiri.
-  whatsapp: '',
+  whatsapp: String(import.meta.env.WHATSAPP_NUMBER ?? '').replace(/\D/g, '').replace(/^0/, '62'),
   // Contoh: 'Setiap hari, 09.00–21.00'. Kosongkan bila tidak ingin ditampilkan.
   jamBuka: '',
   // Contoh: 'Jl. ..., Cikarang Selatan'. Kosongkan bila tidak ingin ditampilkan.
